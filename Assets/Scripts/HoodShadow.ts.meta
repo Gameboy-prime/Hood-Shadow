@@ -1,0 +1,65 @@
+- !<AssetImportMetadata/292159b7-7bbc-4389-9dee-b016d8f303fc>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 1728f495-e3b3-4b7a-b135-60380a762bae
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 1728f495-e3b3-4b7a-b135-60380a762bae
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> b7114f3b-d960-45f6-9f2d-4202ec566e43
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/b7114f3b-d960-45f6-9f2d-4202ec566e43>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: dcd05fa4-0b5e-4a74-b1d4-62822f35fb6f
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    camera: false
+    car: false
+    chime: false
+    glowMaterial: false
+    panelForwardCm: false
+    panelLeftCm: false
+    panelTopBelowEyeCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - camera: !<reference.SceneObject> 00000000-0000-0000-0000-000000000000
+      car: !<MappingBased.AssignableType_1> 00000000-0000-0000-0000-000000000000
+      glowMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      chime: !<reference.AudioTrackAsset> 00000000-0000-0000-0000-000000000000
+      panelForwardCm: !<float> 60.000000
+      panelLeftCm: !<float> 8.000000
+      panelTopBelowEyeCm: !<float> 14.000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input SceneObject camera {\"hint\":\"The Camera Object (the wearer's head)\"}"
+    - '// @input AssignableType_1 car {"hint":"The stand-in car (preview only)"}'
+    - // @input Asset.Material glowMaterial
+    - '// @input Asset.AudioTrackAsset chime {"hint":"Soft chime played when the zone appears"}'
+    - '// @input float panelForwardCm = 60 {"hint":"Dash panel: distance in front of the starting eye position, cm"}'
+    - '// @input float panelLeftCm = 8 {"hint":"Dash panel: centre this far left of straight ahead, cm"}'
+    - '// @input float panelTopBelowEyeCm = 14 {"hint":"Dash panel: top edge this far below eye height, cm"}'

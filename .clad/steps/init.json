@@ -1,0 +1,24 @@
+{
+  "step": "init",
+  "status": "ok",
+  "errors": [],
+  "deviations": [],
+  "retries": 1,
+  "project_ready": true,
+  "project_path": "/Users/user/Documents/GitHub/Hood-Shadow/HoodShadow.esproj",
+  "sik_installed": true,
+  "uikit_installed": true,
+  "blockers": [],
+  "packages_installed": [],
+  "packages_present": ["InteractionKit", "UIKit", "Icons", "Motion"],
+  "target_platform": "Spectacles",
+  "camera": {"name": "Camera Object", "id": "00000000-0000-0065-0000-000000000064", "camera_type": "Perspective", "device_tracking": "World"},
+  "ik_root": {"name": "InteractionKit", "id": "f5d74682-203a-4970-81ea-9fa7b88c96bb", "children": ["[REQUIRED] Core", "[OPTIONAL] Visuals"]},
+  "preview": {"device": "SPECS 27", "input": "Interactive", "source": "Evening Outdoor"},
+  "is_authorized": false,
+  "generators": {"fast3d": "reachable", "specs_text_to_3d": "unreachable (signed out)", "blender": "missing", "node": "v24.22.3"},
+  "warnings": [
+    "isAuthorized=false: SPECS Text-to-3D, image generation, RSG tokens and publish need Lens Studio sign-in",
+    "Blender CLI not found: voxel/rigged-GLB backend unavailable; FAST3D reachable, code-authored MeshBuilder still possible"
+  ]
+}

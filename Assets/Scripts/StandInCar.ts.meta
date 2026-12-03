@@ -1,0 +1,74 @@
+- !<AssetImportMetadata/ae0ada86-0c98-48bb-ac5e-158089a1838d>
+  ImportedAssetIds:
+    TypeScriptAsset: !<reference> 0026aa37-5db2-439e-993b-99f90c52d3e3
+  ImporterName: TypeScriptAssetImporter
+  PrimaryAsset: !<reference> 0026aa37-5db2-439e-993b-99f90c52d3e3
+  PackageType: NotAPackage
+  LegacyPackagePolicy: ~
+  ExtraData:
+    {}
+  AssetDataMap:
+    TypeScriptAsset: !<own> 10d72888-91d7-4202-a024-c8e378bdc637
+  DependentFiles:
+    []
+  ImporterSettings: !<AssetImporterSettings>
+    {}
+  CompressionSettings: !<own> 00000000-0000-0000-0000-000000000000
+- !<TypeScriptAssetData/10d72888-91d7-4202-a024-c8e378bdc637>
+  SvgIcon: ""
+  SetupScript:
+    code: ""
+  Description: ""
+  VersionMajor: 0
+  VersionMinor: 0
+  VersionPatch: 0
+  VersionPrerelease: ""
+  UpdateOrder: 0
+  RunInEditor: false
+  ComponentUid: 9f62673c-8006-466c-8ee5-972368e8da41
+  ExportUid: 00000000-0000-0000-0000-000000000000
+  PackagePolicy: CanBeUnpacked
+  ScriptInputsHidden:
+    carMaterial: false
+    driverLeftOfCentreCm: false
+    drivewayThicknessCm: false
+    eyeHeightCm: false
+    eyeToBumperCm: false
+    eyeToHoodEdgeCm: false
+    glowMaterial: false
+    hoodEdgeHeightCm: false
+    hoodWidthCm: false
+    targetDiameterCm: false
+  ScriptTypesHidden:
+    {}
+  ReadMe: !<reference> 00000000-0000-0000-0000-000000000000
+  DeclarationFile: !<reference> 00000000-0000-0000-0000-000000000000
+  Tags:
+    []
+  Attachments:
+    []
+  DefaultScriptInputs:
+    - eyeHeightCm: !<float> 150.000000
+      hoodEdgeHeightCm: !<float> 115.000000
+      eyeToHoodEdgeCm: !<float> 190.000000
+      eyeToBumperCm: !<float> 210.000000
+      hoodWidthCm: !<float> 180.000000
+      driverLeftOfCentreCm: !<float> 37.000000
+      targetDiameterCm: !<float> 10.000000
+      drivewayThicknessCm: !<float> 20.000000
+      carMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+      glowMaterial: !<reference.Material> 00000000-0000-0000-0000-000000000000
+  ScriptTypes:
+    -
+      {}
+  InputLines:
+    - "// @input float eyeHeightCm = 150 {\"hint\":\"Driver's eye height above the car's ground, cm\"}"
+    - '// @input float hoodEdgeHeightCm = 115 {"hint":"Hood-edge height above the ground, cm"}'
+    - "// @input float eyeToHoodEdgeCm = 190 {\"hint\":\"Forward distance from the driver's eye to the hood edge, cm\"}"
+    - "// @input float eyeToBumperCm = 210 {\"hint\":\"Forward distance from the driver's eye to the front bumper, cm\"}"
+    - '// @input float hoodWidthCm = 180 {"hint":"Hood width, cm"}'
+    - "// @input float driverLeftOfCentreCm = 37 {\"hint\":\"How far the driver sits left of the car's centre line, cm\"}"
+    - '// @input float targetDiameterCm = 10 {"hint":"Diameter of each glowing hood target, cm"}'
+    - "// @input float drivewayThicknessCm = 20 {\"hint\":\"Thickness of the stand-in driveway slab under the car; 0 to hide it. The preview's plaza floor is ~170 cm below the starting eye, so 20 cm puts the slab on it.\"}"
+    - // @input Asset.Material carMaterial
+    - // @input Asset.Material glowMaterial

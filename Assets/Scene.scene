@@ -5,6 +5,11 @@
     - !<own> 00000000-0000-0065-0000-000000000064
     - !<own> 0005641c-028d-459a-0000-000000014b4d
     - !<own> f5d74682-203a-4970-81ea-9fa7b88c96bb
+    - !<own> f4e44d78-4363-48d3-a6b4-fe129f3c0f43
+    - !<own> c3311707-de74-4c12-b842-73d2a634f25e
+    - !<own> 47d60808-39d6-4ecc-834c-c93fde34d5da
+    - !<own> 2788ebb9-45f0-44f9-965c-b168478b7299
+    - !<own> d368b687-58b2-4e4c-8b78-a835074a9cb8
   layers: !<Layers/267ee9a7-aff2-4f9d-9a49-f71214747d03>
     userLayers:
       - id: 1
@@ -433,6 +438,22 @@
     - !<own> a6af4948-9adc-4052-ae22-db902dd2764e
   Components:
     []
+- !<ScriptComponent/1362dbf9-d566-4866-b028-90ffbcac6e2b>
+  PrefabRemaps:
+    []
+  Name: AgentInspectScript
+  Enabled: true
+  ScriptAsset: !<reference> 0b25079c-f5bf-4c6d-96c4-f43b89dfa213
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/181c239f-175e-4912-94fc-d37a2599b2d6>
   PrefabRemaps:
     []
@@ -575,6 +596,21 @@
     - !<own> 3a794764-c758-4d72-9d89-bf3ed978113f
   Components:
     []
+- !<SceneObject/2788ebb9-45f0-44f9-965c-b168478b7299>
+  PrefabRemaps:
+    []
+  Name: LEAF Plugin Bridge
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 5769f82f-f8df-4e36-aed2-0013b2f16b5b
 - !<Skin/28e05826-1521-46fa-a54c-80f2957ec80c>
   PrefabRemaps:
     []
@@ -851,6 +887,21 @@
     - !<own> 8fe2a532-9bf3-4cde-b598-04ce5470718d
   Components:
     []
+- !<SceneObject/47d60808-39d6-4ecc-834c-c93fde34d5da>
+  PrefabRemaps:
+    []
+  Name: LeafIndex
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> ae15663e-3448-4c2c-99bb-d7dad84d1fcf
 - !<SceneObject/4c195c04-c397-454e-bd08-3485f37d84fe>
   PrefabRemaps:
     []
@@ -911,6 +962,22 @@
     - !<own> 46b79537-a269-46f1-9483-500d7a4170d6
   Components:
     []
+- !<ScriptComponent/5769f82f-f8df-4e36-aed2-0013b2f16b5b>
+  PrefabRemaps:
+    []
+  Name: MessagingBridge
+  Enabled: true
+  ScriptAsset: !<reference> 9aa407db-2872-4afc-a162-cf7faf2a0f29
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/58ef319f-850e-40dd-8295-e6dc36ab4854>
   PrefabRemaps:
     []
@@ -1663,6 +1730,22 @@
     - !<own> f6687ab7-52ac-408d-a892-8a9559125450
   Components:
     []
+- !<ScriptComponent/ae15663e-3448-4c2c-99bb-d7dad84d1fcf>
+  PrefabRemaps:
+    []
+  Name: LeafIndex
+  Enabled: true
+  ScriptAsset: !<reference> b90f079d-16f9-4571-a94f-949ff44cdfbb
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/b22d97e6-4c06-4135-af29-d26adb2b9d86>
   PrefabRemaps:
     []
@@ -1678,6 +1761,38 @@
     - !<own> 3de2c7ea-1525-465a-9056-68565a4014a7
   Components:
     []
+- !<ScriptComponent/b2b93759-c476-4285-9461-9d637f62f477>
+  PrefabRemaps:
+    []
+  Name: StandInCar
+  Enabled: true
+  ScriptAsset: !<reference> 0026aa37-5db2-439e-993b-99f90c52d3e3
+  ScriptInputsDefault:
+    eyeHeightCm: true
+    hoodEdgeHeightCm: true
+    eyeToHoodEdgeCm: true
+    eyeToBumperCm: true
+    hoodWidthCm: true
+    driverLeftOfCentreCm: true
+    targetDiameterCm: true
+    drivewayThicknessCm: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      eyeHeightCm: !<float> 150.000000
+      hoodEdgeHeightCm: !<float> 115.000000
+      eyeToHoodEdgeCm: !<float> 190.000000
+      eyeToBumperCm: !<float> 210.000000
+      hoodWidthCm: !<float> 180.000000
+      driverLeftOfCentreCm: !<float> 37.000000
+      targetDiameterCm: !<float> 10.000000
+      drivewayThicknessCm: !<float> 20.000000
+      carMaterial: !<reference.Material> 7a4ac134-05b0-442e-87ad-9d003295274f
+      glowMaterial: !<reference.Material> c66a429c-f1d0-449a-aa1d-52aa4b3b0e80
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/b463be13-dddb-4b36-a3dd-c344bd3d8ef5>
   PrefabRemaps:
     []
@@ -1843,6 +1958,21 @@
     []
   Components:
     []
+- !<SceneObject/c3311707-de74-4c12-b842-73d2a634f25e>
+  PrefabRemaps:
+    []
+  Name: Hood Shadow
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> d6e341ab-eda3-4610-b045-c152fbccd3c2
 - !<ScriptComponent/c8e031d3-a8a1-468a-a419-427f8556de4c>
   PrefabRemaps:
     []
@@ -1986,6 +2116,22 @@
     - !<own> bb9036be-541f-49e7-9554-c297d354da21
   Components:
     []
+- !<SceneObject/d368b687-58b2-4e4c-8b78-a835074a9cb8>
+  PrefabRemaps:
+    []
+  Name: AiPreviewAgent Handler
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> 1362dbf9-d566-4866-b028-90ffbcac6e2b
+    - !<own> fefd5ffd-2ce3-4847-adde-03d588ac0bc9
 - !<ScriptComponent/d3e2fbc5-8795-4913-9af6-c8626f8e6d9c>
   PrefabRemaps:
     []
@@ -2036,6 +2182,30 @@
     - !<own> bbcbfc17-8d65-4333-bce1-6f7239f690b8
   Components:
     []
+- !<ScriptComponent/d6e341ab-eda3-4610-b045-c152fbccd3c2>
+  PrefabRemaps:
+    []
+  Name: HoodShadow
+  Enabled: true
+  ScriptAsset: !<reference> 1728f495-e3b3-4b7a-b135-60380a762bae
+  ScriptInputsDefault:
+    panelForwardCm: true
+    panelLeftCm: true
+    panelTopBelowEyeCm: true
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      camera: !<reference.SceneObject> 00000000-0000-0065-0000-000000000064
+      car: !<MappingBased.AssignableType_1> b2b93759-c476-4285-9461-9d637f62f477
+      glowMaterial: !<reference.Material> c66a429c-f1d0-449a-aa1d-52aa4b3b0e80
+      chime: !<reference.AudioTrackAsset> 05c7f4d6-1d68-4135-86c8-164e014e1637
+      panelForwardCm: !<float> 60.000000
+      panelLeftCm: !<float> 8.000000
+      panelTopBelowEyeCm: !<float> 14.000000
+  ScriptTypes:
+    "":
+      {}
 - !<SceneObject/d9071294-12e8-425f-98f1-bf308a02639e>
   PrefabRemaps:
     []
@@ -2285,6 +2455,21 @@
   Components:
     - !<own> d3e2fbc5-8795-4913-9af6-c8626f8e6d9c
     - !<own> 275aeb4d-77ac-4b1b-811e-907652542110
+- !<SceneObject/f4e44d78-4363-48d3-a6b4-fe129f3c0f43>
+  PrefabRemaps:
+    []
+  Name: Stand-in Car (preview only)
+  Enabled: true
+  Layers: 1
+  LocalTransform: !<TransformEntity>
+    Position: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Rotation: {x: 0.000000, y: 0.000000, z: 0.000000}
+    Scale: {x: 1.000000, y: 1.000000, z: 1.000000}
+    HasSegmentScaleCompensation: false
+  Children:
+    []
+  Components:
+    - !<own> b2b93759-c476-4285-9461-9d637f62f477
 - !<SceneObject/f5d74682-203a-4970-81ea-9fa7b88c96bb>
   PrefabRemaps:
     - 0847d2bb-a13f-4c4a-a404-169f67308f6f: d4da8107-4c33-4f45-469e-e20df6a6ac7e
@@ -2394,3 +2579,19 @@
     - !<own> bb75b5ea-8baf-4d8d-bcf8-49bd79873881
   Components:
     []
+- !<ScriptComponent/fefd5ffd-2ce3-4847-adde-03d588ac0bc9>
+  PrefabRemaps:
+    []
+  Name: AgentInteractScript
+  Enabled: true
+  ScriptAsset: !<reference> 29091811-e792-46be-bfa4-28ddec5f11be
+  ScriptInputsDefault:
+    {}
+  ScriptTypesDefault:
+    {}
+  ScriptInputs:
+    "":
+      {}
+  ScriptTypes:
+    "":
+      {}
