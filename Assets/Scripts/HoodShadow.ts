@@ -77,6 +77,19 @@ export const OBJECT_NAMES = {
 
 type DriverMarkerState = "hidden" | "red" | "green"
 
+/** Sound effects in Assets/GeneratedSFX, made with CLAD's build-sfx (algorithmic, no samples). */
+const SOUNDS: {[name: string]: number} = {
+  MarkPoint1: 0.7,
+  MarkPoint2: 0.7,
+  Measured: 0.8,
+  Reveal: 0.75,
+  Hide: 0.6,
+  SelectHeight: 0.6,
+  StartOver: 0.6,
+  DriverCantSee: 0.65,
+  DriverSees: 0.6,
+}
+
 function easeOut(t: number): number {
   const c = Math.min(1, Math.max(0, t))
   return 1 - (1 - c) * (1 - c) * (1 - c)
@@ -124,6 +137,8 @@ export class HoodShadow extends BaseScriptComponent {
   private root!: SceneObject
   private panel!: DashPanel
   private audio: AudioComponent | null = null
+  private sounds = new Map<string, AudioComponent>()
+  private resetting = false
 
   // Measurement state.
   private marks: vec3[] = []
@@ -206,6 +221,7 @@ export class HoodShadow extends BaseScriptComponent {
       this.audio = this.root.createComponent("Component.AudioComponent") as AudioComponent
       this.audio.audioTrack = this.chime
     }
+    this.loadSounds()
     // Interactables accept subscriptions any time; the car built them in its own onAwake.
     this.createEvent("OnStartEvent").bind(() => this.bindTargets())
     this.createEvent("UpdateEvent").bind(() => this.update())
@@ -294,6 +310,7 @@ export class HoodShadow extends BaseScriptComponent {
     const head = this.head()
     this.marks.push(this.car.hoodEdgePoint(i))
     this.markTimes[i] = this.clock
+    this.play(i === 0 ? "MarkPoint1" : i === 1 ? "MarkPoint2" : "Measured")
     this.lastPinchHead = head
     if (this.marks.length === 3) {
       // The seat position is where the head was at the third pinch.
@@ -308,12 +325,14 @@ export class HoodShadow extends BaseScriptComponent {
 
   private selectHeight(index: number): void {
     if (index < 0 || index >= BZ.CHILD_OPTIONS.length) return
+    if (this.uiReady && index !== this.childIndex) this.play("SelectHeight")
     this.childIndex = index
     this.recompute()
     this.refreshPanel()
   }
 
   private startOver(): void {
+    this.play("StartOver")
     this.marks = []
     this.markTimes = [-1, -1, -1]
     this.lastPinchHead = null
@@ -326,7 +345,9 @@ export class HoodShadow extends BaseScriptComponent {
     this.figureShown = false
     this.figureTime = -1
     this.zoneTime = -1
+    this.resetting = true // no "hide" sound on top of the start-over click
     this.panel.resetShow()
+    this.resetting = false
     this.sightlines.forEach((s) => (s.enabled = false))
     this.markDots.forEach((d) => (d.enabled = false))
     this.sheet.enabled = false
@@ -413,6 +434,7 @@ export class HoodShadow extends BaseScriptComponent {
       BZ.CHILD_OPTIONS.map((o) => ({label: o.label, cm: o.heightCm})), (c: vec4) => this.glow(c, false))
     this.panel.onShowToggled.add((on: boolean) => {
       if (on && !this.figureShown) this.figureTime = this.clock
+      if (on !== this.figureShown && !this.resetting) this.play(on ? "Reveal" : "Hide")
       this.figureShown = on
     })
     this.panel.onHeightSelected.add((i: number) => this.selectHeight(i))
@@ -877,6 +899,9 @@ export class HoodShadow extends BaseScriptComponent {
         this.car.groundY())
       if (v.inFront) state = v.seen ? "green" : "red"
     }
+    // A gentle warning when you drop out of the driver's sight, a blip when you rise back.
+    if (state === "red" && this.markerState !== "red") this.play("DriverCantSee")
+    else if (state === "green" && this.markerState === "red") this.play("DriverSees")
     this.markerState = state
     this.driverMarker.enabled = state !== "hidden"
     if (state === "hidden" || !this.eye) return
@@ -931,6 +956,43 @@ export class HoodShadow extends BaseScriptComponent {
     t.setWorldRotation(this.camT.getWorldRotation().multiply(spin))
     t.setWorldScale(new vec3(4, 4, 4))
     this.arrow.enabled = true
+  }
+
+  // ─── Sound ─────────────────────────────────────────────────────────────────
+
+  /** One AudioComponent per effect, so a short sound never cuts off a longer one. */
+  private loadSounds(): void {
+    // requireAsset only resolves string literals, so each path is written out.
+    const loaders: {[name: string]: () => Asset} = {
+      MarkPoint1: () => requireAsset("../GeneratedSFX/MarkPoint1.wav"),
+      MarkPoint2: () => requireAsset("../GeneratedSFX/MarkPoint2.wav"),
+      Measured: () => requireAsset("../GeneratedSFX/Measured.wav"),
+      Reveal: () => requireAsset("../GeneratedSFX/Reveal.wav"),
+      Hide: () => requireAsset("../GeneratedSFX/Hide.wav"),
+      SelectHeight: () => requireAsset("../GeneratedSFX/SelectHeight.wav"),
+      StartOver: () => requireAsset("../GeneratedSFX/StartOver.wav"),
+      DriverCantSee: () => requireAsset("../GeneratedSFX/DriverCantSee.wav"),
+      DriverSees: () => requireAsset("../GeneratedSFX/DriverSees.wav"),
+    }
+    for (const name of Object.keys(SOUNDS)) {
+      try {
+        const track = loaders[name]() as AudioTrackAsset
+        if (!track) continue
+        const a = this.root.createComponent("Component.AudioComponent") as AudioComponent
+        a.audioTrack = track
+        a.volume = SOUNDS[name]
+        this.sounds.set(name, a)
+      } catch (e) {
+        print(`Hood Shadow: sound ${name} is missing (${e})`)
+      }
+    }
+  }
+
+  private play(name: string): void {
+    const a = this.sounds.get(name)
+    if (!a) return
+    if (a.isPlaying()) a.stop(false)
+    a.play(1)
   }
 
   // ─── Helpers ───────────────────────────────────────────────────────────────
