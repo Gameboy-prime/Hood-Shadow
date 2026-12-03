@@ -292,6 +292,24 @@ export function formatMetresFeet(cm: number): string {
   return cm >= MAX_DEPTH_CM ? `over ${metres} m (${feet} ft)` : `${metres} m (${feet} ft)`
 }
 
+/** The two halves of formatMetresFeet, for drawing the metres large: {"2.0 m", "6.6 ft"}. */
+export function metresFeetParts(cm: number): {metres: string; feet: string} {
+  const over = cm >= MAX_DEPTH_CM ? "over " : ""
+  return {metres: `${over}${(cm / 100).toFixed(1)} m`, feet: `${(cm / 30.48).toFixed(1)} ft`}
+}
+
+/** The line under the number on the card: "hidden in front of your bumper for a one-year-old". */
+export function cardCaption(child: ChildOption): string {
+  return `hidden in front of your bumper for a ${child.ageWords}`
+}
+
+/** A distance along the zone for its 50 cm ticks: "50 cm", "1 m", "1.5 m". */
+export function tickLabel(cm: number): string {
+  if (cm < 100) return `${Math.round(cm)} cm`
+  const m = cm / 100
+  return Number.isInteger(m) ? `${m} m` : `${m.toFixed(1)} m`
+}
+
 /** The shrunken card after the third mark: "2.0 m (6.6 ft) hidden (1 year)". */
 export function cardNumberText(depthCm: number, child: ChildOption): string {
   return `${formatMetresFeet(depthCm)} hidden (${child.label})`

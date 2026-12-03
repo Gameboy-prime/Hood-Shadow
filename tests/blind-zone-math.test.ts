@@ -13,6 +13,9 @@ import {
   driverView,
   farEdgeLabel,
   farEdgeLabelParts,
+  metresFeetParts,
+  cardCaption,
+  tickLabel,
   figureDistanceFromBumperCm,
   formatMetresFeet,
   hiddenDepthCm,
@@ -161,6 +164,12 @@ test("words on the card and the far-edge label", () => {
     distance: "2.0 m (6.6 ft)",
     words: "a one-year-old is hidden up to here.",
   })
+  // The card draws the metres large and the feet small, from the same numbers.
+  assert.deepEqual(metresFeetParts(202.571), {metres: "2.0 m", feet: "6.6 ft"})
+  assert.equal(metresFeetParts(MAX_DEPTH_CM).metres, "over 10.0 m")
+  assert.equal(cardCaption(ONE), "hidden in front of your bumper for a one-year-old")
+  // The 50 cm ticks along the zone.
+  assert.deepEqual([50, 100, 150, 200].map(tickLabel), ["50 cm", "1 m", "1.5 m", "2 m"])
   assert.equal(instructionFor(0), "Parked, engine off. Pinch the left corner of your hood.")
   assert.equal(instructionFor(3), null)
 })
