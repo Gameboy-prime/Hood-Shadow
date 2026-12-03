@@ -32,6 +32,12 @@ const LINE_WHITE = new vec4(1, 1, 1, 0.9)
 /** Render order for things that must draw over the stand-in car. */
 const ON_TOP = 200
 
+/** The far-edge label lies on the ground with its centre this far beyond the far edge,
+ *  in the gap between the red far-edge line and the green marker. */
+const ZONE_LABEL_BEYOND_CM = 24
+/** The label turns over only once the head is this far past it, so it never flickers. */
+const ZONE_LABEL_FLIP_MARGIN_CM = 15
+
 export const OBJECT_NAMES = {
   sightline: (i: number) => `Sightline_${i}`,
   markDot: (i: number) => `MarkDot_${i}`,
@@ -39,7 +45,9 @@ export const OBJECT_NAMES = {
   zone: "BlindZone",
   zonePatch: "ZonePatch",
   zoneFarEdge: "ZoneFarEdge",
+  zoneLabelGroup: "ZoneFarEdgeLabelGroup",
   zoneLabel: "ZoneFarEdgeLabel",
+  zoneLabelWords: "ZoneFarEdgeLabelWords",
   greenMarker: "GreenMarker",
   driverMarker: "DriverMarker",
   driverMarkerText: "DriverMarkerText",
@@ -119,8 +127,13 @@ export class HoodShadow extends BaseScriptComponent {
   private zonePatch!: SceneObject
   private zoneLines: SceneObject[] = []
   private zoneFarEdge!: SceneObject
-  private zoneLabelObj!: SceneObject
+  private zoneLabelGroup!: SceneObject
+  /** The distance, large: "2.0 m (6.6 ft)". */
   private zoneLabel!: Text
+  /** The words under it, smaller: "a one-year-old is hidden up to here." */
+  private zoneLabelWords!: Text
+  /** True while the label is turned to be read from beyond the zone, looking back at the car. */
+  private zoneLabelReadFromBeyond = true
   private greenMarker!: SceneObject
   private driverMarker!: SceneObject
   private driverEyeMats: Material[] = []
@@ -550,25 +563,45 @@ export class HoodShadow extends BaseScriptComponent {
     this.greenMarker = this.visual(OBJECT_NAMES.greenMarker, this.zone, MK.unitBox(), this.glow(GREEN, false), 12)
       .getSceneObject()
 
-    this.zoneLabelObj = global.scene.createSceneObject(OBJECT_NAMES.zoneLabel)
-    this.zoneLabelObj.setParent(this.root)
-    this.zoneLabel = this.zoneLabelObj.createComponent("Component.Text") as Text
-    this.zoneLabel.size = 240
-    this.zoneLabel.depthTest = true
-    this.zoneLabel.layoutRect = Rect.create(-70, 70, -14, 14)
-    this.zoneLabel.horizontalOverflow = HorizontalOverflow.Wrap
-    this.zoneLabel.horizontalAlignment = HorizontalAlignment.Center
-    this.zoneLabel.verticalAlignment = VerticalAlignment.Center
-    this.zoneLabel.textFill.mode = TextFillMode.Solid
-    this.zoneLabel.textFill.color = WHITE
-    this.zoneLabelObj.enabled = false
+    // Far-edge label: a large distance over a smaller line of words, lying on the ground.
+    // Both lines stay about 1.2 m wide so they fit the glasses' narrow view from 2.5 m away.
+    this.zoneLabelGroup = global.scene.createSceneObject(OBJECT_NAMES.zoneLabelGroup)
+    this.zoneLabelGroup.setParent(this.root)
+    this.zoneLabel = this.groundText(OBJECT_NAMES.zoneLabel, this.zoneLabelGroup, 760, 60, 11, 5.5)
+    this.zoneLabelWords = this.groundText(OBJECT_NAMES.zoneLabelWords, this.zoneLabelGroup, 360, 62, 6, -10.5)
+    this.zoneLabelGroup.enabled = false
     this.zone.enabled = false
+  }
+
+  /** One centred line of white text for the ground label. It shrinks to stay inside its width. */
+  private groundText(
+    name: string,
+    parent: SceneObject,
+    size: number,
+    halfWidthCm: number,
+    halfHeightCm: number,
+    yCm: number,
+  ): Text {
+    const so = global.scene.createSceneObject(name)
+    so.setParent(parent)
+    so.getTransform().setLocalPosition(new vec3(0, yCm, 0))
+    const t = so.createComponent("Component.Text") as Text
+    t.size = size
+    t.depthTest = true
+    t.layoutRect = Rect.create(-halfWidthCm, halfWidthCm, -halfHeightCm, halfHeightCm)
+    t.horizontalOverflow = HorizontalOverflow.Shrink
+    t.verticalOverflow = VerticalOverflow.Overflow
+    t.horizontalAlignment = HorizontalAlignment.Center
+    t.verticalAlignment = VerticalAlignment.Center
+    t.textFill.mode = TextFillMode.Solid
+    t.textFill.color = WHITE
+    return t
   }
 
   private updateZone(head: vec3): void {
     const show = this.result !== null && this.frame !== null && this.outside
     this.zone.enabled = show
-    this.zoneLabelObj.enabled = show
+    this.zoneLabelGroup.enabled = show
     if (!show || !this.result || !this.frame) return
     const D = Math.max(this.result.depthCm, 0.5)
     const W = this.frame.hoodWidthCm
@@ -595,12 +628,22 @@ export class HoodShadow extends BaseScriptComponent {
     this.greenMarker.getTransform().setLocalPosition(new vec3(0, 0.3, D + BZ.GREEN_MARKER_BEYOND_CM))
     this.greenMarker.getTransform().setLocalScale(new vec3(W, 0.6, 8))
 
-    const label = BZ.farEdgeLabel(this.result.depthCm, BZ.CHILD_OPTIONS[this.childIndex])
-    if (this.zoneLabel.text !== label) this.zoneLabel.text = label
-    const lt = this.zoneLabelObj.getTransform()
-    lt.setWorldPosition(zt.getWorldTransform().multiplyPoint(new vec3(0, 45, D)))
-    this.faceYaw(lt, head)
-    this.keepReadable(lt, head, 250)
+    const parts = BZ.farEdgeLabelParts(this.result.depthCm, BZ.CHILD_OPTIONS[this.childIndex])
+    if (this.zoneLabel.text !== parts.distance) this.zoneLabel.text = parts.distance
+    if (this.zoneLabelWords.text !== parts.words) this.zoneLabelWords.text = parts.words
+    // Painted flat on the ground just beyond the far edge, between the red line and the
+    // green marker, at real size, so it never crosses the child figure. It turns over to
+    // read the right way up from whichever side of it the head is on.
+    const lt = this.zoneLabelGroup.getTransform()
+    const labelZ = D + ZONE_LABEL_BEYOND_CM
+    const headZ = zt.getInvertedWorldTransform().multiplyPoint(head).z
+    if (headZ > labelZ + ZONE_LABEL_FLIP_MARGIN_CM) this.zoneLabelReadFromBeyond = true
+    else if (headZ < labelZ - ZONE_LABEL_FLIP_MARGIN_CM) this.zoneLabelReadFromBeyond = false
+    lt.setWorldPosition(zt.getWorldTransform().multiplyPoint(new vec3(0, 1, labelZ)))
+    const flat = quat.angleAxis(-Math.PI / 2, vec3.right()) // text faces up, its top toward the car
+    const turn = this.zoneLabelReadFromBeyond ? quat.quatIdentity() : quat.angleAxis(Math.PI, vec3.up())
+    lt.setWorldRotation(zt.getWorldRotation().multiply(turn).multiply(flat))
+    lt.setWorldScale(vec3.one())
   }
 
   // ─── Driver marker ─────────────────────────────────────────────────────────

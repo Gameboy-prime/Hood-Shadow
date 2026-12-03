@@ -297,9 +297,22 @@ export function cardNumberText(depthCm: number, child: ChildOption): string {
   return `${formatMetresFeet(depthCm)} hidden (${child.label})`
 }
 
+/** The far-edge label in two parts, drawn as a large distance over a smaller line of words. */
+export interface FarEdgeLabelParts {
+  /** "2.0 m (6.6 ft)" */
+  distance: string
+  /** "a one-year-old is hidden up to here." */
+  words: string
+}
+
+export function farEdgeLabelParts(depthCm: number, child: ChildOption): FarEdgeLabelParts {
+  return {distance: formatMetresFeet(depthCm), words: `a ${child.ageWords} is hidden up to here.`}
+}
+
 /** The label at the zone's far edge: "2.0 m (6.6 ft): a one-year-old is hidden up to here." */
 export function farEdgeLabel(depthCm: number, child: ChildOption): string {
-  return `${formatMetresFeet(depthCm)}: a ${child.ageWords} is hidden up to here.`
+  const parts = farEdgeLabelParts(depthCm, child)
+  return `${parts.distance}: ${parts.words}`
 }
 
 export const INSTRUCTIONS: string[] = [

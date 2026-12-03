@@ -230,7 +230,7 @@ export class StandInCar extends BaseScriptComponent {
     this.label("Stand-in car label (seat)", "Stand-in car", 120, new vec3(c, H + 0.6, xe + 75),
       quat.angleAxis(-70 * MathUtils.DegToRad, vec3.right()))
     // On the grille, facing forward, for when you are standing in front.
-    this.label("Stand-in car label (front)", "Stand-in car", 320, new vec3(c, g + 72, xe - 10.6),
+    this.label("Stand-in car label (front)", "Stand-in car", 200, new vec3(c, g + 72, xe - 10.6),
       quat.angleAxis(Math.PI, vec3.up()))
   }
 }

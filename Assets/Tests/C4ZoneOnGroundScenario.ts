@@ -39,8 +39,13 @@ export class C4ZoneOnGroundScenario extends Scenario {
     const farEdge = kit.beyondBumperCm(kit.worldPos(OBJECT_NAMES.zoneFarEdge))
     expect(farEdge, "far edge from the bumper, cm").toBeCloseTo(seatedDepth, 0)
     expect(Math.abs(farEdge / 100 - cardMetres), `far edge ${farEdge} cm vs card ${cardMetres} m`).toBeLessThan(0.051)
+    // The label lies on the ground just beyond the far edge: the distance, then the words.
     const label = kit.obj(OBJECT_NAMES.zoneLabel).getComponent("Component.Text") as Text
-    expect(label.text).toBe("2.0 m (6.6 ft): a one-year-old is hidden up to here.")
+    expect(label.text).toBe("2.0 m (6.6 ft)")
+    const words = kit.obj(OBJECT_NAMES.zoneLabelWords).getComponent("Component.Text") as Text
+    expect(words.text).toBe("a one-year-old is hidden up to here.")
+    const labelBeyond = kit.beyondBumperCm(kit.worldPos(OBJECT_NAMES.zoneLabelGroup))
+    expect(labelBeyond > farEdge && labelBeyond < farEdge + 50, "label sits between the far edge and the green marker").toBe(true)
 
     // The green marker is 50 cm beyond the far edge.
     const green = kit.beyondBumperCm(kit.worldPos(OBJECT_NAMES.greenMarker))

@@ -12,6 +12,7 @@ import {
   carFrameFromMarks,
   driverView,
   farEdgeLabel,
+  farEdgeLabelParts,
   figureDistanceFromBumperCm,
   formatMetresFeet,
   hiddenDepthCm,
@@ -156,6 +157,10 @@ test("words on the card and the far-edge label", () => {
   assert.equal(cardNumberText(202.571, ONE), "2.0 m (6.6 ft) hidden (1 year)")
   assert.equal(farEdgeLabel(202.571, ONE), "2.0 m (6.6 ft): a one-year-old is hidden up to here.")
   assert.equal(farEdgeLabel(137.429, TWO), "1.4 m (4.5 ft): a two-year-old is hidden up to here.")
+  assert.deepEqual(farEdgeLabelParts(202.571, ONE), {
+    distance: "2.0 m (6.6 ft)",
+    words: "a one-year-old is hidden up to here.",
+  })
   assert.equal(instructionFor(0), "Parked, engine off. Pinch the left corner of your hood.")
   assert.equal(instructionFor(3), null)
 })
