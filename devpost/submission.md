@@ -46,6 +46,8 @@ Parents and carers who drive SUVs, vans and pickups, and driving instructors. Fr
 - **Sit taller.** Back in the seat, the number follows your head live: 5 cm taller shrinks the zone from 2.0 m to 1.7 m.
 - **Start over** clears everything for the next car or the next driver.
 
+I planned it with the Devpost Learn skill pack (the approved design brief is in `devpost/design-brief.md`), and built it with Snap's CLAD plugin, Lens Studio and the Lens Studio MCP.
+
 The maths is simple and honest. For each marked point, the sightline slope is `t = (E − H) / x`, and the hidden depth in front of the bumper is `D = (E − h) / t − b`, where `E` is eye height, `H` is hood-edge height, `x` and `b` are the forward distances to the hood edge and bumper, and `h` is the child's height. The car's forward direction comes from the marks themselves, so the Lens never needs to recognise the car.
 
 ### What I learned
@@ -72,7 +74,7 @@ Shown in Lens Studio's preview with a stand-in car; the numbers are an example, 
 
 ## Built with
 
-Lens Studio · Snap Specs · TypeScript · Spectacles Interaction Kit · UI Kit
+Lens Studio · Snap Specs · CLAD · Lens Studio MCP · TypeScript · Spectacles Interaction Kit · UI Kit
 
 ## Pre-existing code
 
