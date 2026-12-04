@@ -51,7 +51,11 @@ With the stand-in car (`E` = 150 cm, `H` = 115 cm, `x` = 190 cm, `b` = 210 cm):
 | 5 years | 110 cm | 0.1 m (0.2 ft) |
 | 1 year, driver sitting 5 cm taller | 74 cm | 1.7 m (5.7 ft) |
 
-All of the maths is plain TypeScript in [`Assets/Scripts/BlindZoneMath.ts`](Assets/Scripts/BlindZoneMath.ts), with no Lens Studio API, so it is unit-tested on its own.
+All of the maths is plain TypeScript in [`Assets/Scripts/BlindZoneMath.ts`](Assets/Scripts/BlindZoneMath.ts).
+
+## Made of light
+
+The SPECS display is additive, so black is invisible. Every element is bright, with one colour per meaning: white-blue for what the driver can see, amber for the child, red for the hidden zone, green for the first visible spot.
 
 ## Try it
 
@@ -63,37 +67,7 @@ All of the maths is plain TypeScript in [`Assets/Scripts/BlindZoneMath.ts`](Asse
 
 The stand-in car exists only for the preview. On real glasses you sit in your own car and pinch your own hood.
 
-## Tests
-
-**LEAF scenarios** in [`Assets/Tests/`](Assets/Tests/), one per done criterion in the design brief, plus two extras. All eight pass in the Lens Studio preview.
-
-| Scenario | Checks |
-|---|---|
-| `c1-mark-hood-sightlines` | Three pinches draw three sightlines; the card shows 2.0 m |
-| `c2-show-hidden-toggle` | The child appears through the hood and hides again |
-| `c3-height-buttons` | 1, 2 and 5 years change the figure height and the depth |
-| `c4-zone-on-ground` | Real-size zone, far edge at the card's distance, green line 50 cm beyond |
-| `c5-driver-marker` | Below the sightline the marker is red; above it, green |
-| `c6-sit-taller` | Sitting 5 cm taller shrinks the zone to about 1.75 m |
-| `extra-start-over` | Start over clears everything |
-| `extra-target-hover` | Targets grow and brighten when aimed at; only the next one is pinchable |
-
-**Unit tests** for the maths, with Node's built-in test runner (Node 23.6 or later):
-
-```bash
-node --test tests/blind-zone-math.test.ts
-```
-
-## How it was built
-
-- **Planned** with the Devpost Learn skill pack's `plan-lens` interview, which wrote the approved [design brief](devpost/design-brief.md).
-- **Built** by a coding agent (Claude Code) through Snap's **CLAD** plugin and the **Lens Studio MCP** server, from the brief.
-- **Tested** with LEAF scenarios written and run through the MCP server, and Node unit tests for the maths.
-- **Polished** in a second pass: the stand-in car, the dash panel, the animations and the sounds.
-
-Everything visible is generated at runtime in TypeScript from meshes built with `MeshBuilder` in [`MeshKit.ts`](Assets/Scripts/MeshKit.ts): the car, the pins, the child silhouette, the zone and the icons. The nine sound effects were synthesised with CLAD's `build-sfx` engine (algorithmic, no samples).
-
-The SPECS display is additive, so black is invisible. Every element is bright, with one colour per meaning: white-blue for what the driver can see, amber for the child, red for the hidden zone, green for the first visible spot.
+## Project files
 
 | File | What it does |
 |---|---|
