@@ -14,7 +14,7 @@ See the blind zone in front of your own car, measured from your own seat.
 
 ## Video
 
-YouTube link (public): *add after upload*
+YouTube link (public): https://youtu.be/sqXSNNlqd3A
 
 ## Repository
 

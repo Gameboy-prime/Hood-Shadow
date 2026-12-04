@@ -6,6 +6,8 @@ A Lens for Snap SPECS. Sit in the driver's seat, pinch three points on the edge 
 
 ![The zone and the hidden child, seen from in front of the car](devpost/frames/05-zone-from-the-front.jpg)
 
+**Demo video (1:48):** https://youtu.be/sqXSNNlqd3A
+
 Made for [Learn AR with SPECS](https://learn-specs.devpost.com/), Round 2.
 
 ## The problem
