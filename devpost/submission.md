@@ -36,12 +36,15 @@ Step out of the car and the zone is painted on the ground at real size, with a l
 
 Parents and carers who drive SUVs, vans and pickups, and driving instructors. Front blind zones on tall vehicles run from about 3 to 15 feet in Consumer Reports' tests, and most children killed in frontovers are 12 to 23 months old. The usual way to find your own blind zone is the cone test, which takes two people, so almost nobody does it. Glasses already sit at the driver's eyes, so one person can do it alone, in a minute.
 
-### How I built it
+### How it works
 
-- **Planned** with the Devpost Learn skill pack's `plan-lens` interview, which produced the approved design brief in `devpost/design-brief.md`, with six done criteria.
-- **Built** by a coding agent (Claude Code) through Snap's **CLAD** plugin and the **Lens Studio MCP** server, working from the brief.
-- **Tested** with **LEAF**: one scenario per done criterion plus two extras. All eight pass in the Lens Studio preview. The blind-zone maths lives in a plain TypeScript file with 12 unit tests.
-- **Generated in code:** the stand-in car, the hood pins, the child silhouette, the zone, the panel icons and all nine sound effects. Nothing is a downloaded asset.
+- **Mark the hood.** From the driver's seat, pinch three points along the edge of the hood. The glasses already know where your eyes are, so those three pinches are all the Lens needs.
+- **See the number.** The panel shows how far in front of the bumper a child is hidden, in metres and feet, for a one-year-old, a two-year-old or a five-year-old.
+- **Show what's hidden.** A life-size, glowing child appears exactly where they would disappear behind the hood.
+- **Step out.** Leave the seat and the zone is painted on the ground at real size, with a line every 50 cm and a green line where a child first comes into view.
+- **Crouch inside it.** An eye at the driver's seat turns red at toddler height ("Driver can't see you") and green when you stand up.
+- **Sit taller.** Back in the seat, the number follows your head live: 5 cm taller shrinks the zone from 2.0 m to 1.7 m.
+- **Start over** clears everything for the next car or the next driver.
 
 The maths is simple and honest. For each marked point, the sightline slope is `t = (E − H) / x`, and the hidden depth in front of the bumper is `D = (E − h) / t − b`, where `E` is eye height, `H` is hood-edge height, `x` and `b` are the forward distances to the hood edge and bumper, and `h` is the child's height. The car's forward direction comes from the marks themselves, so the Lens never needs to recognise the car.
 
@@ -49,13 +52,13 @@ The maths is simple and honest. For each marked point, the sightline slope is `t
 
 - **On additive glasses, dark disappears.** My first stand-in car had a black roof and black tyres, and they simply vanished in the preview. Everything in the Lens is now made of light: white-blue for what the driver can see, amber for the child, red for the hidden zone, green for the first visible spot.
 - **The best AR shows you something that was there all along.** The strongest moment isn't a number, it's the reveal: an empty road, and then a child where the road looked clear.
-- **A clear brief makes a coding agent good.** The interview forced me to decide sizes, positions and done criteria up front, and those six criteria became the LEAF tests.
-- **Test what matters, not what's easy.** Freezing the measurement once you leave the seat, and keeping the panel away from the child, came from thinking about how the preview would be walked around.
+- **Decide the details up front.** Choosing the sizes, positions and what "working" means before building made every step clearer.
+- **Design for how people actually move.** Freezing the measurement once you leave the seat, and keeping the panel away from the child, came from thinking about how someone would really walk around their car.
 
 ### Challenges
 
-- Making a car that reads as a car in an additive display, built only from code, with exact dimensions so the maths matches what you see.
-- Proving everything in the preview with no glasses: every done criterion had to be checkable by walking and clicking, so the stand-in car is labelled "STAND-IN" and the limits are written down.
+- Making a stand-in car that reads as a car on an additive display, with exact dimensions so the maths matches what you see.
+- Showing everything in the preview with no glasses: every feature had to work by walking and clicking in the preview, so the stand-in car is labelled "STAND-IN" and the limits are written down.
 
 ### What's next
 
@@ -69,7 +72,7 @@ Shown in Lens Studio's preview with a stand-in car; the numbers are an example, 
 
 ## Built with
 
-Lens Studio · Snap Specs · CLAD · Lens Studio MCP · LEAF · TypeScript · Spectacles Interaction Kit · UI Kit · Claude Code
+Lens Studio · Snap Specs · TypeScript · Spectacles Interaction Kit · UI Kit
 
 ## Pre-existing code
 
