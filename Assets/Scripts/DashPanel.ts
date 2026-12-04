@@ -208,12 +208,7 @@ export class DashPanel {
     this.eyeSlash.enabled = false
     this.showLabel = text(this.showObj, "Label", "Show what's hidden", 62, PANEL_W - 6, SHOW_H - 1, WHITE,
       new vec3(1.6, 0, LIFT))
-    this.showButton.onValueChange.add((v: number) => {
-      const on = v === 1
-      this.showLabel.text = on ? "Hide what's hidden" : "Show what's hidden"
-      this.eyeSlash.enabled = on
-      this.onShowToggled.invoke(on)
-    })
+    this.showButton.onValueChange.add((v: number) => this.applyShow(v === 1))
 
     // Height buttons: a radio group, one always on, each with a to-scale child silhouette.
     this.heightRow = obj(root, PANEL_NAMES.heightRow, new vec3(0, HEIGHT_Y, 0))
@@ -323,6 +318,29 @@ export class DashPanel {
   /** Turn the Show what's hidden toggle off (Start over). Fires onShowToggled(false) if it was on. */
   public resetShow(): void {
     if (this.showButton.isOn) this.showButton.isOn = false
+  }
+
+  /** Press Show what's hidden on or off from code, exactly as a pinch would (used by the demo remote). */
+  public setShow(on: boolean): void {
+    if (this.showButton.isOn !== on) this.showButton.isOn = on
+    if (this.showOn !== on) this.applyShow(on)
+  }
+
+  /** Choose a child height from code, exactly as a pinch would (used by the demo remote). */
+  public pressHeight(index: number): void {
+    this.heightButtons.forEach((b, i) => {
+      if (b.isOn !== (i === index)) b.isOn = i === index
+    })
+    this.onHeightSelected.invoke(index)
+  }
+
+  private showOn = false
+
+  private applyShow(on: boolean): void {
+    this.showOn = on
+    this.showLabel.text = on ? "Hide what's hidden" : "Show what's hidden"
+    this.eyeSlash.enabled = on
+    this.onShowToggled.invoke(on)
   }
 
   /** The card's words, whichever layout they are drawn in. */

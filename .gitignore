@@ -45,3 +45,6 @@ leaf_plugin_settings.json
 
 # Sound generator scratch scripts (CLAD build-sfx)
 tempAssetGen/
+
+# Rendered demo video (lives on YouTube, too large for the repo)
+devpost/video/*.mp4

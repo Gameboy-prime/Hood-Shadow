@@ -139,6 +139,8 @@ export class HoodShadow extends BaseScriptComponent {
   private audio: AudioComponent | null = null
   private sounds = new Map<string, AudioComponent>()
   private resetting = false
+  /** Animation speed. 1 normally; the demo remote slows it down to film smooth slow motion. */
+  private timeScale = 1
 
   // Measurement state.
   private marks: vec3[] = []
@@ -222,6 +224,7 @@ export class HoodShadow extends BaseScriptComponent {
       this.audio.audioTrack = this.chime
     }
     this.loadSounds()
+    this.bindDemoRemote()
     // Interactables accept subscriptions any time; the car built them in its own onAwake.
     this.createEvent("OnStartEvent").bind(() => this.bindTargets())
     this.createEvent("UpdateEvent").bind(() => this.update())
@@ -376,7 +379,7 @@ export class HoodShadow extends BaseScriptComponent {
   // ─── Per frame ─────────────────────────────────────────────────────────────
 
   private update(): void {
-    this.clock += getDeltaTime()
+    this.clock += getDeltaTime() * this.timeScale
     if (!this.uiReady) {
       // Every UIKit element has run its OnStart by the first update; only now hide rows
       // and give the buttons the panel's colours.
@@ -956,6 +959,63 @@ export class HoodShadow extends BaseScriptComponent {
     t.setWorldRotation(this.camT.getWorldRotation().multiply(spin))
     t.setWorldScale(new vec3(4, 4, 4))
     this.arrow.enabled = true
+  }
+
+  // ─── Demo remote (editor only) ─────────────────────────────────────────────
+
+  /**
+   * Lets an editor script film the demo video: it moves the preview camera itself and
+   * sends these messages (LensPreview.postMessage) to press things the way a pinch
+   * would. Only listens inside Lens Studio; does nothing on glasses.
+   */
+  private bindDemoRemote(): void {
+    if (!global.deviceInfoSystem.isEditor()) return
+    const ev = this.createEvent("MessageEvent" as unknown as "SceneEvent") as SceneEvent
+    ev.bind((e: any) => {
+      const m = e && e.data
+      if (m && typeof m.hoodDemo === "string") this.onDemoMessage(m)
+    })
+  }
+
+  private onDemoMessage(m: {hoodDemo: string; i?: number; on?: boolean; interval?: number; value?: number}): void {
+    switch (m.hoodDemo) {
+      case "timeScale":
+        this.timeScale = Math.max(0.01, m.value ?? 1)
+        break
+      case "at": {
+        // Run another remote message after `t` seconds of Lens time (scripts can't wait while filming).
+        const later = (m as any).msg
+        const d = this.createEvent("DelayedCallbackEvent")
+        d.bind(() => this.onDemoMessage(later))
+        d.reset(Math.max(0, (m as any).t ?? 0) / this.timeScale)
+        break
+      }
+      case "markAll":
+        for (let i = this.marks.length; i < 3; i++) this.pinch(i)
+        break
+      case "pinch":
+        this.pinch(m.i ?? this.marks.length)
+        break
+      case "pinchSequence": {
+        // The remaining pinches, `interval` seconds of Lens time apart, starting now.
+        const interval = (m.interval ?? 1.5) / this.timeScale
+        for (let k = 0; k < 3 - this.marks.length; k++) {
+          const d = this.createEvent("DelayedCallbackEvent")
+          d.bind(() => this.pinch(this.marks.length))
+          d.reset(k * interval)
+        }
+        break
+      }
+      case "show":
+        this.panel.setShow(!!m.on)
+        break
+      case "height":
+        this.panel.pressHeight(m.i ?? 0)
+        break
+      case "startOver":
+        this.startOver()
+        break
+    }
   }
 
   // ─── Sound ─────────────────────────────────────────────────────────────────
